@@ -1,0 +1,9 @@
+import React from "react";
+import Cards from "./Cards";
+
+type CardsProps = {
+  cards: CardType[];
+  onFlip: (c: CardType) => void;
+};
+
+export default 

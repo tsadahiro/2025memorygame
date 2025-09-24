@@ -1,0 +1,40 @@
+import React from "react";
+import type { Card as CardType } from "../types";
+
+type StartProps = {
+  me: any;
+  onStart: () => void;
+};
+
+
+function StartButton({me, onStart}:StartProps){
+  if (me !== null && imhost && !gameState.started) {
+    return <Button variant="contained" onClick={onStart}>Start Game</Button>;
+  }
+  else {
+    return <></>;
+  }
+}
+
+function Turn(){
+  if (!gameState) return;
+  if (gameState.players.length == 0) return <></>;
+  if (gameState.cards.filter((c)=>c.matched >= 0).length == gameState.cards.length){
+    return <Typography > {"Finished"} </Typography>;
+  }
+  if (gameState.players[gameState.currentTurn].id === me.id){
+    return <Typography > {"Your Turn"} </Typography>;
+  }
+  else{
+    return <Typography > {"Wait"} </Typography>;
+  }
+}
+
+function Standings(){
+  const score=[...Array(gameState.players.length)].map((_p)=>0);
+  gameState.cards.forEach((c)=> {if (c.matched >= 0){
+    score[c.matched]++;
+  }})
+  return score.map((s,i)=><Typography key={"standing"+i}> {roomRef.current.members[i].metadata} {i+1}{":"}{s} </Typography>);
+}
+
